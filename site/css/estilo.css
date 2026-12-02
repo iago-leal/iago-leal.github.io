@@ -39,6 +39,7 @@
     --largura-conteudo: 72rem;
     --largura-texto: 65ch;
     --cartao-min: 18rem;
+    --cartao-partes: 5;
     --raio: 0.75rem;
     --raio-etiqueta: 999px;
     --borda: 1px solid var(--cor-borda);
@@ -112,10 +113,21 @@
     text-align: center;
   }
 
+  /*
+   * Molde do cartão: cinco partes (título, resumo, pílulas, pilha e link). Cada item da
+   * grade ocupa cinco linhas e as herda por subgrid, de modo que a mesma parte fica na
+   * mesma altura em todos os cartões de uma linha.
+   */
   .grade-projetos {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--cartao-min)), 1fr));
     gap: var(--espaco-3);
+  }
+
+  .grade-projetos > li {
+    display: grid;
+    grid-row: span var(--cartao-partes);
+    grid-template-rows: subgrid;
   }
 
   .rodape {
@@ -161,9 +173,10 @@
   }
 
   .cartao {
-    display: flex;
-    flex-direction: column;
-    gap: var(--espaco-2);
+    display: grid;
+    grid-row: span var(--cartao-partes);
+    grid-template-rows: subgrid;
+    row-gap: var(--espaco-2);
     padding: var(--espaco-3);
     background: var(--cor-superficie);
     border: var(--borda);
@@ -177,6 +190,7 @@
   .etiquetas {
     display: flex;
     flex-wrap: wrap;
+    align-content: start;
     gap: var(--espaco-1);
   }
 
@@ -193,12 +207,9 @@
     background: var(--cor-ia-fundo);
   }
 
-  .cartao .pilha {
-    font-size: var(--tipo-pequeno);
-  }
-
+  .cartao .pilha,
   .cartao .ligacao {
-    margin-block-start: auto;
+    font-size: var(--tipo-pequeno);
   }
 
   .rodape p {

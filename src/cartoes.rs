@@ -1,0 +1,120 @@
+//! Molde do cartão de projeto: toda `article.cartao` tem as mesmas cinco partes, na mesma
+//! ordem, para que o CSS (subgrid) as alinhe entre vizinhos.
+
+use scraper::{ElementRef, Html, Selector};
+
+/// As partes do cartão, na ordem: elemento e classe exigida (vazia quando não há).
+pub const PARTES: [(&str, &str); 5] = [
+    ("h3", ""),
+    ("p", "resumo"),
+    ("ul", "etiquetas"),
+    ("p", "pilha"),
+    ("p", "ligacao"),
+];
+
+/// Pílulas aceitas, na ordem em que aparecem: a situação, o código e, por último, a IA.
+const SITUACOES: [&str; 4] = ["Em produção", "Em uso", "Em testes", "Protótipo"];
+const CODIGOS: [&str; 2] = ["Código privado", "Código aberto"];
+const IA: &str = "IA embarcada";
+
+/// Confere todos os cartões de um documento e devolve as falhas; vazio quando está tudo certo.
+///
+/// # Panics
+///
+/// Só se um dos seletores fixos deste módulo for inválido, o que os testes já descartam.
+#[must_use]
+pub fn conferir(html: &str) -> Vec<String> {
+    let doc = Html::parse_document(html);
+    let cartoes = Selector::parse("article.cartao").expect("seletor fixo");
+    let mut falhas = Vec::new();
+    for cartao in doc.select(&cartoes) {
+        let titulo = cartao
+            .select(&Selector::parse("h3").expect("seletor fixo"))
+            .next()
+            .map_or_else(|| "(sem título)".to_owned(), |h| h.text().collect());
+        conferir_partes(cartao, &titulo, &mut falhas);
+        conferir_pilulas(cartao, &titulo, &mut falhas);
+    }
+    falhas
+}
+
+fn conferir_partes(cartao: ElementRef<'_>, titulo: &str, falhas: &mut Vec<String>) {
+    let filhos: Vec<ElementRef<'_>> = cartao.children().filter_map(ElementRef::wrap).collect();
+    let achado: Vec<String> = filhos.iter().map(|f| descrever(*f)).collect();
+    let esperado: Vec<String> = PARTES
+        .iter()
+        .map(|(tag, classe)| {
+            if classe.is_empty() {
+                (*tag).to_owned()
+            } else {
+                format!("{tag}.{classe}")
+            }
+        })
+        .collect();
+    if achado != esperado {
+        falhas.push(format!(
+            "cartão «{titulo}» fora do molde: esperado {esperado:?}, achado {achado:?}"
+        ));
+    }
+}
+
+fn conferir_pilulas(cartao: ElementRef<'_>, titulo: &str, falhas: &mut Vec<String>) {
+    let seletor = Selector::parse("ul.etiquetas > li").expect("seletor fixo");
+    let pilulas: Vec<String> = cartao
+        .select(&seletor)
+        .map(|li| li.text().collect::<String>().trim().to_owned())
+        .collect();
+    let valido = match pilulas.as_slice() {
+        [s, c] => SITUACOES.contains(&s.as_str()) && CODIGOS.contains(&c.as_str()),
+        [s, c, ia] => SITUACOES.contains(&s.as_str()) && CODIGOS.contains(&c.as_str()) && ia == IA,
+        _ => false,
+    };
+    if !valido {
+        falhas.push(format!(
+            "cartão «{titulo}»: pílulas devem ser situação, código e, se houver, «{IA}»; achadas {pilulas:?}"
+        ));
+    }
+}
+
+fn descrever(e: ElementRef<'_>) -> String {
+    let tag = e.value().name();
+    match e.value().classes().next() {
+        Some(classe) => format!("{tag}.{classe}"),
+        None => tag.to_owned(),
+    }
+}
+
+#[cfg(test)]
+mod testes {
+    use super::conferir;
+
+    fn cartao(meio: &str, pilulas: &str) -> String {
+        format!(
+            r#"<article class="cartao"><h3>T</h3>{meio}<ul class="etiquetas">{pilulas}</ul>
+            <p class="pilha">Rust</p><p class="ligacao">x</p></article>"#
+        )
+    }
+
+    const PILULAS: &str = "<li>Em produção</li><li>Código aberto</li><li>IA embarcada</li>";
+
+    #[test]
+    fn cartao_no_molde_passa() {
+        let html = cartao(r#"<p class="resumo">R</p>"#, PILULAS);
+        assert_eq!(conferir(&html), Vec::<String>::new());
+    }
+
+    #[test]
+    fn parte_faltando_e_recusada() {
+        let html = cartao("", PILULAS);
+        assert!(conferir(&html).iter().any(|f| f.contains("fora do molde")));
+    }
+
+    #[test]
+    fn pilula_fora_de_ordem_e_recusada() {
+        let html = cartao(
+            r#"<p class="resumo">R</p>"#,
+            "<li>IA embarcada</li><li>Em produção</li><li>Código aberto</li>",
+        );
+        assert!(conferir(&html).iter().any(|f| f.contains("pílulas")));
+    }
+}
