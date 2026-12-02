@@ -4,7 +4,7 @@ use std::collections::BTreeSet;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use portfolio_iago::{semantica, variaveis};
+use portfolio_iago::{cartoes, semantica, variaveis};
 
 fn arquivos(extensao: &str) -> Vec<PathBuf> {
     fn visitar(pasta: &Path, extensao: &str, saida: &mut Vec<PathBuf>) {
@@ -72,4 +72,22 @@ fn toda_variavel_usada_existe() {
         faltando.is_empty(),
         "variáveis usadas e não definidas: {faltando:?}"
     );
+}
+
+#[test]
+fn cartoes_seguem_o_molde() {
+    let falhas: Vec<String> = arquivos("html")
+        .iter()
+        .flat_map(|p| cartoes::conferir(&ler(p)))
+        .collect();
+    assert!(falhas.is_empty(), "\n{}", falhas.join("\n"));
+}
+
+#[test]
+fn numeros_do_topo_batem_com_os_cartoes() {
+    let falhas: Vec<String> = arquivos("html")
+        .iter()
+        .flat_map(|p| cartoes::conferir_numeros(&ler(p)))
+        .collect();
+    assert!(falhas.is_empty(), "\n{}", falhas.join("\n"));
 }

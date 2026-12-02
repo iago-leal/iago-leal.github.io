@@ -1,6 +1,6 @@
 # portfolio-iago
 
-Portfólio de Iago Leal. A página é HTML e CSS puros, em `site/`; o Rust confere a página.
+Portfólio de Iago Leal, no ar em https://iago-leal.github.io/. A página é HTML e CSS puros, em `site/`; o Rust confere a página.
 
 ## Ver localmente
 

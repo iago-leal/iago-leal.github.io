@@ -3,16 +3,35 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Iago Leal — Portfólio</title>
+    <title>Iago Leal: médico e desenvolvedor de sistemas com IA</title>
     <meta
       name="description"
-      content="Portfólio de Iago Leal, médico e desenvolvedor: sistemas que estão em produção."
+      content="Iago Leal, médico de família e comunidade e desenvolvedor de sistemas com IA: sistemas em produção, da clínica à perícia e ao jornalismo de dados."
     >
     <meta name="color-scheme" content="light dark">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Iago Leal — Portfólio">
-    <meta property="og:description" content="Sistemas que estão em produção.">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link
+      rel="preload"
+      href="fontes/bricolage-grotesque-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://iago-leal.github.io/">
+    <meta property="og:title" content="Iago Leal: médico e desenvolvedor de sistemas com IA">
+    <meta
+      property="og:description"
+      content="Construo sistemas com IA sob medida e os levo até a produção, da clínica ao jornalismo de dados."
+    >
+    <meta property="og:image" content="https://iago-leal.github.io/img/previa.png">
+    <meta
+      property="og:image:alt"
+      content="Retrato de Iago Leal dividido entre fotografia e pixel art"
+    >
     <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/estilo.css">
     <script type="application/ld+json">
@@ -20,17 +39,27 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Iago Leal",
-        "sameAs": ["https://github.com/iago-leal"]
+        "url": "https://iago-leal.github.io/",
+        "image": "https://iago-leal.github.io/img/previa.png",
+        "jobTitle": "Médico de Família e Comunidade e desenvolvedor de sistemas com IA",
+        "description": "Médico de família e comunidade e desenvolvedor de sistemas com IA, com graduação em Engenharia de Software em curso.",
+        "knowsAbout": ["Medicina de Família e Comunidade", "Engenharia de Software", "Inteligência artificial"],
+        "sameAs": [
+          "https://github.com/iago-leal",
+          "https://www.linkedin.com/in/iago-bernardes-alves-leal-barbosa-2765011a1",
+          "https://www.instagram.com/iagoleal.mfc/"
+        ]
       }
     </script>
   </head>
   <body>
-    <header class="cabecalho faixa">
-      <a class="marca" href="#inicio">Iago Leal</a>
-      <nav aria-label="Seções">
+    <header class="cabecalho">
+      <nav class="faixa barra" aria-label="Seções">
+        <a class="marca" href="#inicio">Iago Leal</a>
         <ul role="list">
           <li><a href="#projetos">Projetos</a></li>
           <li><a href="#sobre">Sobre</a></li>
+          <li><a class="nav-contato" href="#contato">Contato</a></li>
         </ul>
       </nav>
     </header>
@@ -38,29 +67,371 @@
     <main id="inicio" class="faixa">
       <section class="apresentacao" aria-labelledby="titulo">
         <h1 id="titulo">Iago Leal</h1>
-        <p>Médico e desenvolvedor: sistemas em produção, à vista.</p>
+        <p class="oferta">Construo sistemas com IA sob medida e os levo até a produção.</p>
+        <ul class="faces" role="list">
+          <li class="face face-clinica">
+            <p class="face-nome">médico</p>
+            <p class="face-texto">
+              Médico de Família e Comunidade: conheço por dentro o consultório, o plantão e a
+              perícia.
+            </p>
+          </li>
+          <li class="face face-retrato">
+            <img
+              src="img/retrato.webp"
+              alt="Retrato de Iago Leal dividido ao meio: à esquerda, fotografia de terno; à direita, a mesma pessoa em pixel art, com a foto se desfazendo em pixels na emenda"
+              width="640"
+              height="640"
+              fetchpriority="high"
+            >
+          </li>
+          <li class="face face-engenharia">
+            <p class="face-nome">&lt;desenvolvedor&gt;</p>
+            <p class="face-texto">
+              Desenvolvedor de sistemas com IA, com graduação em Engenharia de Software em curso.
+            </p>
+          </li>
+        </ul>
+        <p class="numeros">
+          <data data-conta="em-producao" value="7">7</data> sistemas no ar com vitrine ou acesso
+          público, <data data-conta="ia-em-producao" value="4">4</data> com IA embarcada
+        </p>
+        <ul class="acoes" role="list">
+          <li>
+            <a class="botao botao-principal" href="mailto:iagolealdev@gmail.com?subject=Projeto"
+              >Escrever um e-mail</a
+            >
+          </li>
+          <li><a class="botao" href="#projetos">Ver os projetos</a></li>
+        </ul>
       </section>
 
       <section id="projetos" aria-labelledby="titulo-projetos">
         <h2 id="titulo-projetos">Em produção</h2>
-        <ul class="grade-projetos" role="list">
+        <p class="introducao">
+          Sistemas no ar, usados no consultório, em empresas e por leitores. Os da saúde vêm em
+          verde, com a marca «Saúde»; «IA embarcada» quer dizer que a IA trabalha dentro do sistema,
+          no dia a dia. O código é privado, salvo quando indicado; a <strong>vitrine</strong> mostra
+          o sistema por fora (apresentação, telas e arquitetura), sem o código nem dado de ninguém.
+        </p>
+
+        <ul class="grade-projetos grade-destaques" role="list">
+          <li>
+            <article class="cartao destaque clinica">
+              <h3>
+                <img class="icone" src="img/icones/portal.webp" alt="" width="48" height="48">
+                Portal Medicina Leal
+              </h3>
+              <p class="resumo">
+                Relatórios médicos e pareceres periciais para empresas. A IA lê os documentos e
+                redige; regras conferem tudo antes da entrega. No ar desde abril de 2026.
+              </p>
+              <ul class="etiquetas" role="list" aria-label="Características">
+                <li class="etiqueta etiqueta-saude">Saúde</li>
+                <li class="etiqueta etiqueta-ia">IA embarcada</li>
+              </ul>
+              <p class="pilha">
+                Tecnologias: Python, Flask, Next.js, API da Anthropic, leitura de PDF (OCR)
+              </p>
+              <p class="ligacao">
+                <a href="https://github.com/iago-leal/portal-medicina-leal-vitrine"
+                  >Vitrine do Portal no GitHub</a
+                >
+              </p>
+            </article>
+          </li>
+          <li>
+            <article class="cartao destaque">
+              <h3>
+                <img class="icone" src="img/icones/carcara.webp" alt="" width="48" height="48">
+                Carcará Editorial
+              </h3>
+              <p class="resumo">
+                Jornalismo de dados sobre política, economia e tecnologia, com vídeos três vezes por
+                semana. Agentes de IA escrevem o roteiro a partir das séries oficiais, narram e
+                montam o vídeo.
+              </p>
+              <ul class="etiquetas" role="list" aria-label="Características">
+                <li class="etiqueta etiqueta-ia">IA embarcada</li>
+              </ul>
+              <p class="pilha">Tecnologias: Claude, ElevenLabs, Astro, agentes de IA</p>
+              <p class="ligacao">
+                <a href="https://www.youtube.com/@carcara.editorial">Canal do Carcará no YouTube</a>
+              </p>
+            </article>
+          </li>
+          <li>
+            <article class="cartao destaque clinica">
+              <h3>
+                <img class="icone" src="img/icones/aps.webp" alt="" width="48" height="48"> APS
+                Inteligente
+              </h3>
+              <p class="resumo">
+                Calculadoras clínicas para a atenção primária, cada uma com a fonte citada. Tudo
+                roda no navegador, e nenhum dado clínico sai do aparelho.
+              </p>
+              <ul class="etiquetas" role="list" aria-label="Características">
+                <li class="etiqueta etiqueta-saude">Saúde</li>
+                <li class="etiqueta">Código aberto</li>
+              </ul>
+              <p class="pilha">Tecnologias: Next.js, TypeScript</p>
+              <p class="ligacao">
+                <a href="https://aps-inteligente.vercel.app">Abrir o APS Inteligente</a>
+              </p>
+            </article>
+          </li>
+        </ul>
+
+        <ul class="grade-projetos grade-dupla" role="list">
           <li>
             <article class="cartao">
-              <h3>Vitrine em construção</h3>
-              <p>Os sistemas em produção entram aqui, um cartão para cada.</p>
+              <h3>
+                <img class="icone" src="img/icones/nosso-bolso.webp" alt="" width="48" height="48">
+                Nosso Bolso
+              </h3>
+              <p class="resumo">
+                Fechamento mensal das finanças de um casal: separa o pessoal do conjunto e diz
+                quanto um deve ao outro. Um assistente com IA responde sobre as contas.
+              </p>
+              <ul class="etiquetas" role="list" aria-label="Características">
+                <li class="etiqueta etiqueta-ia">IA embarcada</li>
+              </ul>
+              <p class="pilha">Tecnologias: Next.js, TypeScript, PostgreSQL, Claude Agent SDK</p>
+              <p class="ligacao">
+                <a href="https://github.com/iago-leal/nosso-bolso-vitrine"
+                  >Vitrine do Nosso Bolso no GitHub</a
+                >
+              </p>
+            </article>
+          </li>
+          <li>
+            <article class="cartao">
+              <h3>
+                <img class="icone" src="img/icones/ouvidor.webp" alt="" width="48" height="48">
+                Ouvidor
+              </h3>
+              <p class="resumo">
+                Clássicos da literatura brasileira contados em inglês. Agentes de IA adaptam o
+                texto, narram e ilustram as cenas.
+              </p>
+              <ul class="etiquetas" role="list" aria-label="Características">
+                <li class="etiqueta etiqueta-ia">IA embarcada</li>
+              </ul>
+              <p class="pilha">Tecnologias: ElevenLabs, geração de imagens, agentes de IA</p>
+              <p class="ligacao">
+                <a href="https://www.youtube.com/@ouvidor">Canal do Ouvidor no YouTube</a>
+              </p>
+            </article>
+          </li>
+          <li>
+            <article class="cartao clinica">
+              <h3>
+                <img class="icone" src="img/icones/planejador.webp" alt="" width="48" height="48">
+                Planejador de residência
+              </h3>
+              <p class="resumo">
+                Organiza o estudo para as provas de residência médica por revisão espaçada e avisa o
+                que está atrasado.
+              </p>
+              <ul class="etiquetas" role="list" aria-label="Características">
+                <li class="etiqueta etiqueta-saude">Saúde</li>
+              </ul>
+              <p class="pilha">Tecnologias: Rust, PostgreSQL</p>
+              <p class="ligacao">
+                <a href="https://github.com/iago-leal/planejador-residencia-vitrine"
+                  >Vitrine do Planejador no GitHub</a
+                >
+              </p>
+            </article>
+          </li>
+          <li>
+            <article class="cartao">
+              <h3>
+                <img class="icone" src="img/icones/mineradora.webp" alt="" width="48" height="48">
+                Painel de uma mineradora
+              </h3>
+              <p class="resumo">
+                Produção, expedição e estoque de uma mineradora de médio porte, atualizados todas as
+                noites com os dados da operação.
+              </p>
+              <ul class="etiquetas" role="list" aria-label="Características"></ul>
+              <p class="pilha">Tecnologias: Next.js, TypeScript, PostgreSQL</p>
+              <p class="ligacao">
+                <a href="https://github.com/iago-leal/painel-mineradora-vitrine"
+                  >Vitrine do painel no GitHub</a
+                >
+              </p>
             </article>
           </li>
         </ul>
       </section>
 
-      <section id="sobre" aria-labelledby="titulo-sobre">
+      <section id="outros" aria-labelledby="titulo-outros">
+        <h2 id="titulo-outros">Outros projetos</h2>
+        <details class="recolhidos">
+          <summary>
+            Mais quatro: dois em produção sem vitrine pública, um em desenvolvimento e um protótipo
+          </summary>
+          <ul class="grade-projetos grade-dupla" role="list">
+            <li>
+              <article class="cartao clinica">
+                <h3>
+                  <img class="icone" src="img/icones/sensor.webp" alt="" width="48" height="48">
+                  Sensor do WhatsApp
+                </h3>
+                <p class="resumo">
+                  Atendimento da clínica pelo WhatsApp: transcreve os áudios no próprio computador e
+                  prepara rascunhos de resposta. Nenhuma mensagem sai sem aprovação humana.
+                </p>
+                <ul class="etiquetas" role="list" aria-label="Características">
+                  <li class="etiqueta">Em produção</li>
+                  <li class="etiqueta etiqueta-saude">Saúde</li>
+                  <li class="etiqueta etiqueta-ia">IA embarcada</li>
+                </ul>
+                <p class="pilha">Tecnologias: Python, Whisper local, Claude, API do WhatsApp</p>
+                <p class="ligacao">
+                  Sem vitrine pública ainda.
+                  <a href="mailto:iagolealdev@gmail.com?subject=Sensor%20do%20WhatsApp"
+                    >Mostro numa conversa</a
+                  >
+                </p>
+              </article>
+            </li>
+            <li>
+              <article class="cartao clinica">
+                <h3>
+                  <img class="icone" src="img/icones/doctoros.webp" alt="" width="48" height="48">
+                  doctorOS
+                </h3>
+                <p class="resumo">
+                  Programa para o plantão de UPA que roda de um pendrive, sem instalação e sem
+                  internet: medicamentos, calculadoras e receitas no modelo do município.
+                </p>
+                <ul class="etiquetas" role="list" aria-label="Características">
+                  <li class="etiqueta">Em produção</li>
+                  <li class="etiqueta etiqueta-saude">Saúde</li>
+                </ul>
+                <p class="pilha">Tecnologias: Rust</p>
+                <p class="ligacao">
+                  Sem vitrine pública ainda.
+                  <a href="mailto:iagolealdev@gmail.com?subject=doctorOS">Mostro numa conversa</a>
+                </p>
+              </article>
+            </li>
+            <li>
+              <article class="cartao">
+                <h3>
+                  <img class="icone" src="img/icones/barbearia.webp" alt="" width="48" height="48">
+                  ERP de barbearia
+                </h3>
+                <p class="resumo">
+                  Gestão para barbearias: agendamento pelo celular, agenda e comanda, comissão dos
+                  barbeiros e clube de assinatura.
+                </p>
+                <ul class="etiquetas" role="list" aria-label="Características">
+                  <li class="etiqueta">Em desenvolvimento</li>
+                </ul>
+                <p class="pilha">Tecnologias: Next.js, React, TypeScript</p>
+                <p class="ligacao">
+                  Sem vitrine pública ainda.
+                  <a href="mailto:iagolealdev@gmail.com?subject=ERP%20de%20barbearia"
+                    >Mostro numa conversa</a
+                  >
+                </p>
+              </article>
+            </li>
+            <li>
+              <article class="cartao clinica">
+                <h3>
+                  <img
+                    class="icone"
+                    src="img/icones/preceptoria.webp"
+                    alt=""
+                    width="48"
+                    height="48"
+                  >
+                  PreceptorIA
+                </h3>
+                <p class="resumo">
+                  Feedback para a preceptoria em Medicina de Família: transcreve a discussão de um
+                  caso e devolve uma ficha num método estruturado de ensino (SNAPPS-OMP).
+                </p>
+                <ul class="etiquetas" role="list" aria-label="Características">
+                  <li class="etiqueta">Protótipo</li>
+                  <li class="etiqueta etiqueta-saude">Saúde</li>
+                  <li class="etiqueta">Código aberto</li>
+                  <li class="etiqueta etiqueta-ia">IA embarcada</li>
+                </ul>
+                <p class="pilha">Tecnologias: Python, Whisper, modelo de linguagem</p>
+                <p class="ligacao">
+                  <a href="https://github.com/iago-leal/preceptor-ia"
+                    >Código do PreceptorIA no GitHub</a
+                  >
+                </p>
+              </article>
+            </li>
+          </ul>
+        </details>
+      </section>
+
+      <section id="sobre" class="sobre" aria-labelledby="titulo-sobre">
         <h2 id="titulo-sobre">Sobre</h2>
-        <p>Esta página é escrita em HTML e CSS puros, sem JavaScript.</p>
+        <p>
+          Sou médico de família e comunidade e curso Engenharia de Software. Construo sistemas para
+          problemas que conheço de perto, na clínica, na perícia e em pequenas empresas, e cuido de
+          cada um do desenho à produção: escrevo o código, ponho no ar e acompanho o uso.
+        </p>
+        <p>
+          A IA entra onde poupa trabalho de verdade. Dados de pacientes e de clientes recebem o
+          cuidado que a profissão exige, e nenhum deles aparece nesta página.
+        </p>
+        <dl class="fatos">
+          <dt>Medicina</dt>
+          <dd>Medicina de Família e Comunidade</dd>
+          <dt>Engenharia</dt>
+          <dd>Graduação em Engenharia de Software, em&nbsp;curso</dd>
+          <dt>Linguagens</dt>
+          <dd>Rust, Python e TypeScript</dd>
+          <dt>Código aberto</dt>
+          <dd><a href="https://github.com/iago-leal" rel="me">github.com/iago-leal</a></dd>
+        </dl>
+      </section>
+
+      <section id="contato" class="contato" aria-labelledby="titulo-contato">
+        <h2 id="titulo-contato">Fale comigo</h2>
+        <p class="contato-chamada">
+          Conte em poucas linhas o problema que quer resolver, onde ele acontece (consultório,
+          empresa, equipe) e o prazo que tem em mente.
+        </p>
+        <p class="endereco">
+          <a href="mailto:iagolealdev@gmail.com?subject=Projeto">iagolealdev@gmail.com</a>
+        </p>
+        <ul class="acoes" role="list">
+          <li>
+            <a class="botao botao-principal" href="mailto:iagolealdev@gmail.com?subject=Projeto"
+              >Escrever um e-mail</a
+            >
+          </li>
+          <li>
+            <a
+              class="botao"
+              href="https://www.linkedin.com/in/iago-bernardes-alves-leal-barbosa-2765011a1"
+              rel="me"
+              >Falar comigo no LinkedIn</a
+            >
+          </li>
+        </ul>
+        <p class="outras-redes">
+          Também no
+          <a href="https://www.instagram.com/iagoleal.mfc/" rel="me">Instagram @iagoleal.mfc</a>,
+          sobre Medicina de Família.
+        </p>
       </section>
     </main>
 
     <footer class="rodape faixa">
-      <p>Iago Leal · <a href="https://github.com/iago-leal" rel="me">GitHub</a></p>
+      <p>Iago Leal · Página escrita em HTML e CSS puros, sem JavaScript.</p>
+      <p><a href="#inicio">Voltar ao topo</a></p>
     </footer>
   </body>
 </html>
