@@ -15,6 +15,9 @@
     --cor-texto-suave: light-dark(#5b5d66, #a4a6ad);
     --cor-destaque: light-dark(#0f6b5c, #5fd0b5);
     --cor-borda: light-dark(#e3e0d8, #2c3038);
+    --cor-etiqueta-fundo: light-dark(#f0ede6, #252930);
+    --cor-ia-fundo: light-dark(#dff3ee, #173a33);
+    --cor-ia-texto: light-dark(#0b5a4d, #7fe0c8);
 
     /* Tipografia: famílias do sistema e escala fluida, que acompanha a largura da tela. */
     --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -37,6 +40,7 @@
     --largura-texto: 65ch;
     --cartao-min: 18rem;
     --raio: 0.75rem;
+    --raio-etiqueta: 999px;
     --borda: 1px solid var(--cor-borda);
   }
 }
@@ -168,6 +172,33 @@
 
   .cartao p {
     color: var(--cor-texto-suave);
+  }
+
+  .etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-1);
+  }
+
+  .etiqueta {
+    padding: var(--espaco-1) var(--espaco-2);
+    font-size: var(--tipo-pequeno);
+    background: var(--cor-etiqueta-fundo);
+    border-radius: var(--raio-etiqueta);
+  }
+
+  .etiqueta-ia {
+    font-weight: 600;
+    color: var(--cor-ia-texto);
+    background: var(--cor-ia-fundo);
+  }
+
+  .cartao .pilha {
+    font-size: var(--tipo-pequeno);
+  }
+
+  .cartao .ligacao {
+    margin-block-start: auto;
   }
 
   .rodape p {
