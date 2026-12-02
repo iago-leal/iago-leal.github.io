@@ -12,11 +12,17 @@ pub const PARTES: [(&str, &str); 5] = [
     ("p", "ligacao"),
 ];
 
-/// Pílulas aceitas, na ordem em que aparecem: a situação, o código e, por último, a IA.
-/// «Em produção» não é pílula: a seção `#projetos` já diz isso, e lá a situação é opcional,
-/// usada só quando acrescenta algo («Em uso»). Fora dela, a situação é obrigatória.
-const SITUACOES: [&str; 4] = ["Em uso", "Em testes", "Em desenvolvimento", "Protótipo"];
-const CODIGOS: [&str; 2] = ["Código privado", "Código aberto"];
+/// Pílulas aceitas, nesta ordem e todas opcionais: a situação, «Código aberto» e a IA.
+/// Só vira pílula o que distingue um cartão: «Código privado» é a regra e se diz uma vez, na
+/// introdução. Em `#projetos` a seção já diz «Em produção», e ali não há pílula de situação;
+/// fora dela, a situação é obrigatória.
+const SITUACOES: [&str; 4] = [
+    "Em produção",
+    "Em testes",
+    "Em desenvolvimento",
+    "Protótipo",
+];
+const ABERTO: &str = "Código aberto";
 const IA: &str = "IA embarcada";
 
 /// Confere todos os cartões de um documento e devolve as falhas; vazio quando está tudo certo.
@@ -107,18 +113,23 @@ fn conferir_pilulas(cartao: ElementRef<'_>, titulo: &str, falhas: &mut Vec<Strin
         .ancestors()
         .filter_map(ElementRef::wrap)
         .any(|a| a.value().id() == Some("projetos"));
-    let situacao = |s: &String| SITUACOES.contains(&s.as_str());
-    let codigo = |c: &String| CODIGOS.contains(&c.as_str());
-    let valido = match pilulas.as_slice() {
-        [c] => em_producao && codigo(c),
-        [c, ia] if ia == IA => em_producao && codigo(c),
-        [s, c] => situacao(s) && codigo(c),
-        [s, c, ia] => situacao(s) && codigo(c) && ia == IA,
-        _ => false,
-    };
+    let mut resto = pilulas.as_slice();
+    let tem_situacao = resto
+        .first()
+        .is_some_and(|p| SITUACOES.contains(&p.as_str()));
+    if tem_situacao {
+        resto = &resto[1..];
+    }
+    if resto.first().is_some_and(|p| p == ABERTO) {
+        resto = &resto[1..];
+    }
+    if resto.first().is_some_and(|p| p == IA) {
+        resto = &resto[1..];
+    }
+    let valido = resto.is_empty() && tem_situacao != em_producao;
     if !valido {
         falhas.push(format!(
-            "cartão «{titulo}»: pílulas devem ser situação (opcional em «Em produção»), código e, se houver, «{IA}»; achadas {pilulas:?}"
+            "cartão «{titulo}»: pílulas devem ser situação (só fora de «Em produção»), «{ABERTO}» e «{IA}», nessa ordem; achadas {pilulas:?}"
         ));
     }
 }
@@ -135,20 +146,22 @@ fn descrever(e: ElementRef<'_>) -> String {
 mod testes {
     use super::conferir;
 
-    fn cartao(meio: &str, pilulas: &str) -> String {
+    fn cartao(pilulas: &str) -> String {
         format!(
-            r#"<article class="cartao"><h3>T</h3>{meio}<ul class="etiquetas">{pilulas}</ul>
+            r#"<article class="cartao"><h3>T</h3><p class="resumo">R</p><ul class="etiquetas">{pilulas}</ul>
             <p class="pilha">Rust</p><p class="ligacao">x</p></article>"#
         )
     }
 
-    const PILULAS: &str = "<li>Em uso</li><li>Código aberto</li><li>IA embarcada</li>";
+    fn em(secao: &str, corpo: &str) -> String {
+        format!(r#"<section id="{secao}">{corpo}</section>"#)
+    }
 
     #[test]
     fn numero_desatualizado_e_recusado() {
         let html = format!(
-            r#"<dl><dd data-conta="em-producao">2</dd></dl><section id="projetos">{}</section>"#,
-            cartao(r#"<p class="resumo">R</p>"#, PILULAS)
+            r#"<p><data data-conta="em-producao">2</data></p>{}"#,
+            em("projetos", &cartao("<li>IA embarcada</li>"))
         );
         assert!(
             super::conferir_numeros(&html)
@@ -159,38 +172,45 @@ mod testes {
 
     #[test]
     fn cartao_no_molde_passa() {
-        let html = cartao(r#"<p class="resumo">R</p>"#, PILULAS);
-        assert_eq!(conferir(&html), Vec::<String>::new());
+        let html = em(
+            "projetos",
+            &cartao("<li>Código aberto</li><li>IA embarcada</li>"),
+        );
+        assert!(conferir(&html).is_empty());
+    }
+
+    #[test]
+    fn cartao_sem_pilulas_em_producao_passa() {
+        assert!(conferir(&em("projetos", &cartao(""))).is_empty());
     }
 
     #[test]
     fn parte_faltando_e_recusada() {
-        let html = cartao("", PILULAS);
-        assert!(conferir(&html).iter().any(|f| f.contains("fora do molde")));
+        let html = em(
+            "projetos",
+            r#"<article class="cartao"><h3>T</h3><ul class="etiquetas"></ul>
+            <p class="pilha">Rust</p><p class="ligacao">x</p></article>"#,
+        );
+        assert!(!conferir(&html).is_empty());
     }
 
     #[test]
     fn pilula_fora_de_ordem_e_recusada() {
-        let html = cartao(
-            r#"<p class="resumo">R</p>"#,
-            "<li>IA embarcada</li><li>Em uso</li><li>Código aberto</li>",
-        );
-        assert!(conferir(&html).iter().any(|f| f.contains("pílulas")));
+        let html = em("outros", &cartao("<li>IA embarcada</li><li>Protótipo</li>"));
+        assert!(!conferir(&html).is_empty());
     }
 
     #[test]
-    fn situacao_e_opcional_so_em_producao() {
-        let sem = cartao(r#"<p class="resumo">R</p>"#, "<li>Código privado</li>");
-        assert!(conferir(&format!(r#"<section id="projetos">{sem}</section>"#)).is_empty());
-        assert!(!conferir(&format!(r#"<section id="outros">{sem}</section>"#)).is_empty());
+    fn situacao_so_fora_de_em_producao() {
+        let com = cartao("<li>Protótipo</li>");
+        assert!(conferir(&em("outros", &com)).is_empty());
+        assert!(!conferir(&em("projetos", &com)).is_empty());
+        assert!(!conferir(&em("outros", &cartao(""))).is_empty());
     }
 
     #[test]
-    fn pilula_em_producao_e_recusada() {
-        let html = cartao(
-            r#"<p class="resumo">R</p>"#,
-            "<li>Em produção</li><li>Código privado</li>",
-        );
+    fn codigo_privado_nao_e_pilula() {
+        let html = em("projetos", &cartao("<li>Código privado</li>"));
         assert!(!conferir(&html).is_empty());
     }
 }

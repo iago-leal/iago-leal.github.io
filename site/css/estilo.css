@@ -45,6 +45,9 @@
     --cor-clinica: light-dark(#0b6b4f, #55eaae);
     --cor-borda: light-dark(#d9d7ea, #273f7a);
     --cor-borda-destaque: light-dark(#7cc7cd, #1d6f8f);
+    /* Sistemas da saúde: o verde do «médico», em borda e fundo tingido. */
+    --cor-superficie-clinica: light-dark(#eaf7f1, #10303f);
+    --cor-borda-clinica: light-dark(#7fcfaa, #2b8a6a);
     --cor-etiqueta-fundo: light-dark(#e9e8f5, #1f2a5e);
     --cor-ia-fundo: light-dark(#f3e3f3, #3a1f4d);
     --cor-ia-texto: light-dark(#7a2f78, #e7a6e5);
@@ -60,6 +63,8 @@
     --tipo-pequeno: clamp(0.85rem, 0.82rem + 0.15vw, 0.92rem);
     --tipo-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
     --tipo-oferta: clamp(1.2rem, 1rem + 1vw, 1.75rem);
+    --tipo-pilha: clamp(0.88rem, 0.85rem + 0.15vw, 0.95rem);
+    --tipo-numeros: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem);
     --tipo-h3: clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem);
     --tipo-h3-destaque: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
     --tipo-h2: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
@@ -80,7 +85,11 @@
     --largura-texto: 65ch;
     --largura-oferta: 30ch;
     --largura-face: 24ch;
-    --tamanho-retrato: clamp(14rem, 8rem + 16vw, 24rem);
+    --tamanho-retrato: clamp(12rem, 6rem + 18vw, 24rem);
+    --tamanho-icone: 2.5rem;
+    --tamanho-icone-destaque: 3rem;
+    --largura-fatos: 20rem;
+    --altura-cabecalho: 4rem;
     --cartao-min: 18rem;
     --destaque-min: 20rem;
     --cartao-partes: 5;
@@ -102,7 +111,7 @@
 @layer base {
   html {
     scrollbar-color: var(--cor-borda) var(--cor-fundo);
-    scroll-padding-block-start: var(--espaco-3);
+    scroll-padding-block-start: calc(var(--altura-cabecalho) + var(--espaco-3));
   }
 
   body {
@@ -153,18 +162,21 @@
     margin-inline: auto;
   }
 
+  /* Cabeçalho fixo no alto, com fundo sólido: o contato fica à vista em toda a página. */
   .cabecalho {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    background: var(--cor-fundo);
+    border-block-end: var(--borda);
+  }
+
+  .barra {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--espaco-2);
-    padding-block: var(--espaco-2);
-  }
-
-  .cabecalho ul {
-    display: flex;
-    align-items: center;
-    gap: var(--espaco-1) var(--espaco-3);
+    min-block-size: var(--altura-cabecalho);
   }
 
   main {
@@ -181,6 +193,18 @@
     gap: var(--espaco-3);
     padding-block: var(--espaco-4) 0;
     text-align: center;
+  }
+
+  @media (width < 30rem) {
+    .apresentacao {
+      --tamanho-retrato: 10rem;
+      gap: var(--espaco-2);
+      padding-block-start: var(--espaco-2);
+    }
+
+    .faces {
+      gap: var(--espaco-2);
+    }
   }
 
   /* Em tela larga, três colunas (clínica, retrato, engenharia); em tela estreita, empilham. */
@@ -249,6 +273,42 @@
     grid-template-rows: subgrid;
   }
 
+  /* Sobre: texto à esquerda e os fatos à direita; em tela estreita, um embaixo do outro. */
+  .sobre {
+    display: grid;
+    grid-template-columns: minmax(0, var(--largura-texto)) minmax(0, var(--largura-fatos));
+    justify-content: space-between;
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: var(--espaco-5);
+    align-content: start;
+  }
+
+  .sobre > h2 {
+    grid-column: 1 / -1;
+  }
+
+  .sobre > p {
+    grid-column: 1;
+  }
+
+  .sobre > .fatos {
+    grid-column: 2;
+    grid-row: 2 / -1;
+  }
+
+  @media (width < 48rem) {
+    .sobre {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+    }
+
+    .sobre > .fatos {
+      grid-column: 1;
+      grid-row: auto;
+      margin-block-start: var(--espaco-3);
+    }
+  }
+
   .rodape {
     display: flex;
     flex-wrap: wrap;
@@ -295,6 +355,12 @@
     font-weight: 800;
     color: var(--cor-texto);
     text-decoration: none;
+  }
+
+  .cabecalho ul {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-1) var(--espaco-3);
   }
 
   .cabecalho nav a {
@@ -404,7 +470,7 @@
   }
 
   .numeros {
-    font-size: var(--tipo-pequeno);
+    font-size: var(--tipo-numeros);
     color: var(--cor-texto-suave);
   }
 
@@ -426,8 +492,34 @@
   }
 
   .cartao h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-2);
     font-size: var(--tipo-h3);
     font-weight: 700;
+  }
+
+  /* Ícones em pixel art, do mesmo mundo do retrato: ampliados sem suavizar os pixels. */
+  .icone {
+    flex: none;
+    inline-size: var(--tamanho-icone);
+    image-rendering: pixelated;
+  }
+
+  .destaque .icone {
+    inline-size: var(--tamanho-icone-destaque);
+  }
+
+  .clinica {
+    border-color: var(--cor-borda-clinica);
+  }
+
+  .clinica h3 {
+    color: var(--cor-clinica);
+  }
+
+  .destaque.clinica {
+    background: var(--cor-superficie-clinica);
   }
 
   .cartao p {
@@ -472,9 +564,48 @@
     background: var(--cor-ia-fundo);
   }
 
-  .cartao .pilha,
   .cartao .ligacao {
     font-size: var(--tipo-pequeno);
+  }
+
+  /* A pilha técnica é o que o recrutador procura: monoespaçada, como o «<desenvolvedor>». */
+  .cartao .pilha {
+    font-family: var(--fonte-codigo);
+    font-size: var(--tipo-pilha);
+    color: var(--cor-texto);
+  }
+
+  /* O resumo continua item de lista, para manter a seta nativa de abrir e fechar. */
+  .recolhidos > summary {
+    display: list-item;
+    padding-block: var(--espaco-2);
+    margin-block-end: var(--espaco-3);
+    font-weight: 600;
+    color: var(--cor-destaque);
+    cursor: pointer;
+  }
+
+  .fatos {
+    display: grid;
+    gap: var(--espaco-1);
+    align-content: start;
+    padding: var(--espaco-3);
+    border: var(--borda);
+    border-radius: var(--raio);
+  }
+
+  .fatos dt {
+    font-size: var(--tipo-pequeno);
+    color: var(--cor-texto-suave);
+  }
+
+  .fatos dd + dt {
+    margin-block-start: var(--espaco-2);
+  }
+
+  .contato-chamada {
+    font-size: var(--tipo-oferta);
+    text-wrap: balance;
   }
 
   /* Linha de ação do cartão: o link é o alvo, com 44 px de altura; o texto sem link fica suave. */
