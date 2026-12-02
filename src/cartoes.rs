@@ -44,6 +44,43 @@ pub fn conferir(html: &str) -> Vec<String> {
     falhas
 }
 
+/// Confere os números do topo (`dd[data-conta]`) contra os cartões da seção «Em produção»:
+/// `em-producao` conta os cartões, e `ia-em-producao` os que têm a pílula de IA.
+///
+/// # Panics
+///
+/// Só se um dos seletores fixos deste módulo for inválido, o que os testes já descartam.
+#[must_use]
+pub fn conferir_numeros(html: &str) -> Vec<String> {
+    let doc = Html::parse_document(html);
+    let sel = |css: &str| Selector::parse(css).expect("seletor fixo");
+    let cartoes: Vec<ElementRef<'_>> = doc.select(&sel("#projetos article.cartao")).collect();
+    let com_ia = cartoes
+        .iter()
+        .filter(|c| c.select(&sel(".etiqueta-ia")).next().is_some())
+        .count();
+    let mut falhas = Vec::new();
+    for dd in doc.select(&sel("dd[data-conta]")) {
+        let conta = dd.value().attr("data-conta").unwrap_or_default();
+        let esperado = match conta {
+            "em-producao" => cartoes.len(),
+            "ia-em-producao" => com_ia,
+            outro => {
+                falhas.push(format!("contagem desconhecida: data-conta=\"{outro}\""));
+                continue;
+            }
+        };
+        let escrito: String = dd.text().collect();
+        if escrito.trim() != esperado.to_string() {
+            falhas.push(format!(
+                "o topo diz {} em «{conta}», mas os cartões somam {esperado}",
+                escrito.trim()
+            ));
+        }
+    }
+    falhas
+}
+
 fn conferir_partes(cartao: ElementRef<'_>, titulo: &str, falhas: &mut Vec<String>) {
     let filhos: Vec<ElementRef<'_>> = cartao.children().filter_map(ElementRef::wrap).collect();
     let achado: Vec<String> = filhos.iter().map(|f| descrever(*f)).collect();
@@ -102,6 +139,19 @@ mod testes {
     }
 
     const PILULAS: &str = "<li>Em produção</li><li>Código aberto</li><li>IA embarcada</li>";
+
+    #[test]
+    fn numero_desatualizado_e_recusado() {
+        let html = format!(
+            r#"<dl><dd data-conta="em-producao">2</dd></dl><section id="projetos">{}</section>"#,
+            cartao(r#"<p class="resumo">R</p>"#, PILULAS)
+        );
+        assert!(
+            super::conferir_numeros(&html)
+                .iter()
+                .any(|f| f.contains("somam 1"))
+        );
+    }
 
     #[test]
     fn cartao_no_molde_passa() {

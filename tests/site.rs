@@ -82,3 +82,12 @@ fn cartoes_seguem_o_molde() {
         .collect();
     assert!(falhas.is_empty(), "\n{}", falhas.join("\n"));
 }
+
+#[test]
+fn numeros_do_topo_batem_com_os_cartoes() {
+    let falhas: Vec<String> = arquivos("html")
+        .iter()
+        .flat_map(|p| cartoes::conferir_numeros(&ler(p)))
+        .collect();
+    assert!(falhas.is_empty(), "\n{}", falhas.join("\n"));
+}
