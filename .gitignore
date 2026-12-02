@@ -3,3 +3,7 @@
 
 # painel gerado pela skill quadro
 .quadro/
+
+# Impeccable: ferramenta local de design, fora do repositório público
+.claude/skills/impeccable/
+.claude/agents/impeccable-*
