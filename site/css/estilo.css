@@ -42,6 +42,8 @@
     --cartao-partes: 5;
     --raio: 0.75rem;
     --raio-etiqueta: 999px;
+    --sublinhado-afastamento: 0.32em;
+    --sublinhado-espessura: 0.06em;
     --borda: 1px solid var(--cor-borda);
   }
 }
@@ -60,9 +62,12 @@
     font-family: var(--fonte-titulo);
   }
 
+  /* Sublinhado abaixo das hastes descendentes (g, p, q, j) e interrompido onde as cruzaria. */
   a {
     color: var(--cor-destaque);
-    text-underline-offset: 0.2em;
+    text-decoration-thickness: var(--sublinhado-espessura);
+    text-underline-offset: var(--sublinhado-afastamento);
+    text-decoration-skip-ink: auto;
   }
 
   :focus-visible {
