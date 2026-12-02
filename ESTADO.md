@@ -1,38 +1,58 @@
 # Quadro do portfolio-iago
 
-O portfolio-iago é a página pública que mostra os sistemas de Iago Leal em produção, feita em HTML e CSS puros e conferida por ferramentas em Rust. A fundação está pronta e no ar, em iago-leal.github.io: a página tem cabeçalho, apresentação, seção dos projetos e rodapé, com tema claro e escuro conforme o sistema, e toda mudança passa por PR com a verificação automática. Falta o conteúdo, que vem do levantamento dos seus repositórios.
+O portfolio-iago é a página pública que mostra os sistemas de Iago Leal em produção, feita em HTML e CSS puros e conferida por ferramentas em Rust, em iago-leal.github.io. O conteúdo e o redesenho estão prontos: onze projetos, retrato dividido entre médico e desenvolvedor, contato por e-mail e LinkedIn, revisados em três rodadas de crítica do Impeccable.
 
 ## Próximos passos
 
-- você | quando quiser | Dar a largada no levantamento | dizer «pode levantar» para o agente varrer seus repositórios e separar o que está em produção
-- agora | próximo PR | Ícone da página | os arquivos que o navegador e os buscadores procuram e ainda não existem
-- depois | após o levantamento | Cartões dos projetos | um cartão por sistema em produção
-- depois | após o levantamento | Vitrines dos privados | no molde das do planejador de residência e do doctorOS
+- agora | este PR | Publicar o redesenho | o PR do ramo projetos leva também a página na raiz (PR #4)
+- você | quando quiser | Telas das vitrines | imagens com dados fictícios para as vitrines e os destaques
+- você | quando quiser | Um fato verificável no «Sobre» | CRM ou título de especialista, se quiser mostrar
+- depois | com o domínio | robots.txt e sitemap | nascem com o endereço definitivo
 
 ## Depende de você
 
-### Dar a largada no levantamento dos repositórios
+### Telas para as vitrines
 selo: quando quiser
-Dizer ao agente «pode levantar». Ele lê seus repositórios no GitHub, separa os que estão em produção e mostra a lista, dividida entre públicos e privados, para você escolher o que entra no portfólio.
+Preparar telas dos sistemas com dados fictícios. Elas entram nas vitrines do GitHub e nos três destaques da página, que hoje só têm texto.
+
+### Fato verificável na seção «Sobre»
+selo: opcional
+Dizer se quer mostrar o CRM, o título de especialista ou outro dado que o visitante possa conferir. A página não inventa nenhum.
+
+### Vitrines do Sensor do WhatsApp e do doctorOS
+selo: aguardando
+A do Sensor espera o registro da base legal na LGPD; a do doctorOS espera o seu «pode publicar». Enquanto isso, os dois ficam em «Outros projetos», com o convite para uma conversa.
 
 ## Em andamento
 
+### Publicação do redesenho
+Ramo projetos: conteúdo, retrato, contato e as correções das três críticas, mais a página na raiz (decisão 0004). Entra no ar quando o PR passar na verificação.
+
 ## Falta entregar
 
-### Ícone, robots.txt e sitemap
-O navegador procura o ícone da página e os buscadores procuram o robots.txt; hoje os dois dão «não encontrado». O sitemap ajuda o Google a achar a página; ele e o robots.txt esperam o domínio, para nascerem com o endereço definitivo.
+### robots.txt e sitemap
+O sitemap ajuda o Google a achar a página; ele e o robots.txt esperam o domínio, para nascerem com o endereço definitivo.
 
-### Conteúdo do portfólio
-Cada sistema em produção entra com nome, o que faz, onde roda e, se o código for público, o link.
-
-### Vitrines dos projetos privados
-Para os sistemas de código fechado: apresentação, telas e arquitetura, sem o código, como foi feito no planejador de residência e no doctorOS.
+### Seção atual no menu
+O menu ainda não marca em que seção o visitante está; dá para fazer só com CSS.
 
 ### Domínio próprio
 selo: adiado
 Por decisão de 02/12/2026, a página fica no endereço do GitHub Pages por enquanto. Quando houver domínio: apontar o domínio para o GitHub Pages, ativar o HTTPS e gerar o sitemap e a URL canônica com o endereço definitivo.
 
 ## Entregue
+
+### Redesenho com o Impeccable
+selo: 02/12/2026
+Retrato dividido feito com o Nano Banana, paleta tirada da sua pixel art, fonte própria nos títulos, ícones em pixel art por projeto, verde para os sistemas da saúde, cabeçalho fixo com o contato e e-mail visível. Três rodadas de crítica, sem nenhum achado crítico na última.
+
+### Conteúdo do portfólio
+selo: 02/12/2026
+Onze projetos: sete no ar com vitrine ou acesso público, três deles em destaque, e quatro em «Outros projetos». Os canais do Carcará e do Ouvidor entraram como projetos de IA.
+
+### Vitrines publicadas
+selo: 02/12/2026
+Portal Medicina Leal, Nosso Bolso e Painel de uma mineradora, cada uma em repositório público próprio, sem código nem dado de ninguém.
 
 ### Endereço curto
 selo: 02/12/2026
@@ -68,7 +88,17 @@ selo: 02/12/2026
 A página aberta no portal «Portfólio», ao lado do terminal, para acompanhar o que vai sendo construído.
 
 <!-- commits:inicio -->
-- 2026-12-02 · 1a1268e · Publicação no GitHub Pages a cada mudança no main
-- 2026-12-02 · 3c28ec8 · Quadro do projeto: ESTADO.md no formato do painel e ganchos
+- 2026-12-02 · 1d58dba · Terceira rodada da crítica: contato por e-mail e acabamento
+- 2026-12-02 · e2d4c49 · Segunda rodada da crítica: os 16 achados
+- 2026-12-02 · 0cab4d6 · favicon.ico na raiz do site
+- 2026-12-02 · 84f90fd · Redesenho a partir da crítica do Impeccable
+- 2026-12-02 · 5f03cb5 · Contexto de produto para o redesenho
+- 2026-12-02 · 8b798f7 · Véu com as cores da página sobre o retrato
+- 2026-12-02 · 6548dfa · Retrato esmaecido nas bordas
+- 2026-12-02 · 14b8209 · Topo com o retrato dividido entre médico e desenvolvedor
+- 2026-12-02 · b3b37b3 · Topo da página com a dupla formação e números conferidos
+- 2026-12-02 · a4bd78b · Canais do YouTube do Carcará e do Ouvidor
+- 2026-12-02 · bc7413a · ERP de barbearia em desenvolvimento e links para as vitrines
+- 2026-12-02 · b985a27 · Sublinhado dos links abaixo das hastes descendentes
 <!-- commits:fim -->
 
