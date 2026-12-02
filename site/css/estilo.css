@@ -48,6 +48,8 @@
     --largura-conteudo: 72rem;
     --largura-texto: 65ch;
     --largura-face: 26ch;
+    /* Esmaece o retrato embaixo e nas laterais, para os ombros não terminarem em linha reta. */
+    --mascara-retrato: radial-gradient(ellipse 50% 62% at 50% 38%, #000 70%, transparent 100%);
     --tamanho-retrato: clamp(14rem, 8rem + 16vw, 24rem);
     --cartao-min: 18rem;
     --cartao-partes: 5;
@@ -270,6 +272,7 @@
   .face-retrato img {
     inline-size: var(--tamanho-retrato);
     aspect-ratio: 1;
+    mask-image: var(--mascara-retrato);
   }
 
   .botao {
