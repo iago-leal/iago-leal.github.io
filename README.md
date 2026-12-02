@@ -1,19 +1,20 @@
 # portfolio-iago
 
-Portfólio de Iago Leal, em Rust com [Iced](https://iced.rs), compilado para WebAssembly.
+Portfólio de Iago Leal. A página é HTML e CSS puros, em `site/`; o Rust confere a página.
 
-## Rodar localmente
+## Ver localmente
 
 ```sh
-rustup show                       # instala a toolchain do rust-toolchain.toml
-brew install trunk typos-cli taplo cargo-deny
-git config core.hooksPath .githooks
-trunk serve --address 127.0.0.1   # http://127.0.0.1:8080
+open site/index.html
 ```
 
 ## Verificar
 
 ```sh
+rustup show                       # instala a toolchain do rust-toolchain.toml
+brew install biome taplo cargo-deny
+git config core.hooksPath .githooks
+
 scripts/verificar.sh              # o mesmo que o pré-commit roda
 scripts/verificar.sh completo     # o mesmo que a CI roda
 ```

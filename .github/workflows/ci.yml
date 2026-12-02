@@ -24,9 +24,13 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
 
+      - uses: biomejs/setup-biome@v2
+        with:
+          version: 2.6.9
+
       - uses: taiki-e/install-action@v2
         with:
-          tool: typos-cli,taplo-cli,cargo-deny,trunk
+          tool: taplo-cli,cargo-deny
 
       - name: Verificação completa
         run: scripts/verificar.sh completo

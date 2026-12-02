@@ -1,9 +1,0 @@
-# O typos só conhece erros comuns do inglês. A prosa do projeto é em português,
-# por isso os Markdown ficam de fora; no código, palavras portuguesas que ele
-# confunde com esses erros entram aqui, uma a uma.
-[default.extend-words]
-tema = "tema"
-alternar = "alternar"
-
-[files]
-extend-exclude = ["*.md", "Cargo.lock", "dist/", "target/"]

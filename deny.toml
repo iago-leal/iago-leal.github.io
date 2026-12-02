@@ -1,8 +1,8 @@
 # Política de dependências do portfólio, verificada com `cargo deny check`.
 
 [graph]
-# A página roda só no navegador, compilada para WebAssembly.
-targets = ["wasm32-unknown-unknown"]
+# O crate só roda nas máquinas de desenvolvimento e na CI.
+targets = ["aarch64-apple-darwin", "x86_64-unknown-linux-gnu"]
 
 [advisories]
 # Falha em qualquer dependência com alerta de segurança conhecido.
@@ -24,8 +24,26 @@ allow = [
 ]
 confidence-threshold = 0.9
 unused-allowed-license = "allow"
-# CC0-1.0 (domínio público) só no leitor de números do naga, trazido pelo wgpu do Iced.
-exceptions = [{ allow = ["CC0-1.0"], crate = "hexf-parse" }]
+# MPL-2.0 só no analisador de HTML e CSS (scraper), usado na conferência e nunca
+# distribuído com a página: copyleft por arquivo, sem efeito sobre o código do projeto.
+exceptions = [
+  { allow = [
+    "MPL-2.0",
+  ], crate = "cssparser" },
+  { allow = [
+    "MPL-2.0",
+  ], crate = "cssparser-macros" },
+  { allow = [
+    "MPL-2.0",
+  ], crate = "dtoa-short" },
+  { allow = [
+    "MPL-2.0",
+  ], crate = "selectors" },
+]
+
+# O crate não é publicado; não precisa de licença própria.
+[licenses.private]
+ignore = true
 
 [bans]
 multiple-versions = "allow"

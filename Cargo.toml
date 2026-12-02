@@ -3,26 +3,14 @@ name = "portfolio-iago"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
-description = "Portfólio de Iago Leal, feito em Rust com Iced e publicado na web"
+description = "Conferência automática do portfólio de Iago Leal: semântica do HTML e variáveis do CSS"
 publish = false
 
 [dependencies]
-iced = { version = "0.14", default-features = false, features = [
-  "wgpu",
-  "webgl",
-  "tiny-skia",
-  "web-colors",
-  "fira-sans",
-  "crisp",
-] }
+scraper = "0.29"
 
 [lints.rust]
 unsafe_code = "forbid"
 
 [lints.clippy]
 pedantic = { level = "warn", priority = -1 }
-
-[profile.release]
-opt-level = "z"
-lto = true
-codegen-units = 1

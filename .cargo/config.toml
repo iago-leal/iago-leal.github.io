@@ -1,3 +1,0 @@
-# A página só existe na web: o alvo padrão é WebAssembly.
-[build]
-target = "wasm32-unknown-unknown"
