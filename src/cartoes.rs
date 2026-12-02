@@ -13,7 +13,13 @@ pub const PARTES: [(&str, &str); 5] = [
 ];
 
 /// Pílulas aceitas, na ordem em que aparecem: a situação, o código e, por último, a IA.
-const SITUACOES: [&str; 4] = ["Em produção", "Em uso", "Em testes", "Protótipo"];
+const SITUACOES: [&str; 5] = [
+    "Em produção",
+    "Em uso",
+    "Em testes",
+    "Em desenvolvimento",
+    "Protótipo",
+];
 const CODIGOS: [&str; 2] = ["Código privado", "Código aberto"];
 const IA: &str = "IA embarcada";
 
