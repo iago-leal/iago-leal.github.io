@@ -1,0 +1,16 @@
+[package]
+name = "portfolio-iago"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Conferência automática do portfólio de Iago Leal: semântica do HTML e variáveis do CSS"
+publish = false
+
+[dependencies]
+scraper = "0.29"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }

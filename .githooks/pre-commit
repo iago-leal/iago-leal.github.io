@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Ativado por `git config core.hooksPath .githooks` (ver README).
+exec "$(git rev-parse --show-toplevel)/scripts/verificar.sh"

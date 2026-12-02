@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: verificar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain do rust-toolchain.toml
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: Swatinem/rust-cache@v2
+
+      - uses: biomejs/setup-biome@v2
+        with:
+          version: 2.6.9
+
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: taplo-cli,cargo-deny
+
+      - name: Verificação completa
+        run: scripts/verificar.sh completo

@@ -1,0 +1,54 @@
+# Política de dependências do portfólio, verificada com `cargo deny check`.
+
+[graph]
+# O crate só roda nas máquinas de desenvolvimento e na CI.
+targets = ["aarch64-apple-darwin", "x86_64-unknown-linux-gnu"]
+
+[advisories]
+# Falha em qualquer dependência com alerta de segurança conhecido.
+ignore = []
+
+[licenses]
+# Só licenças permissivas.
+allow = [
+  "MIT",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "BSL-1.0",
+  "ISC",
+  "OFL-1.1",
+  "Unicode-3.0",
+  "Zlib",
+]
+confidence-threshold = 0.9
+unused-allowed-license = "allow"
+# MPL-2.0 só no analisador de HTML e CSS (scraper), usado na conferência e nunca
+# distribuído com a página: copyleft por arquivo, sem efeito sobre o código do projeto.
+exceptions = [
+  { allow = [
+    "MPL-2.0",
+  ], crate = "cssparser" },
+  { allow = [
+    "MPL-2.0",
+  ], crate = "cssparser-macros" },
+  { allow = [
+    "MPL-2.0",
+  ], crate = "dtoa-short" },
+  { allow = [
+    "MPL-2.0",
+  ], crate = "selectors" },
+]
+
+# O crate não é publicado; não precisa de licença própria.
+[licenses.private]
+ignore = true
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
