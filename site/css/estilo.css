@@ -8,30 +8,34 @@
   :root {
     color-scheme: light dark;
 
-    /* Cores: o primeiro valor é o tema claro, o segundo o escuro. */
-    --cor-fundo: light-dark(#fbfaf7, #121417);
-    --cor-superficie: light-dark(#ffffff, #1b1e23);
-    --cor-texto: light-dark(#1c1d21, #e9e7e2);
-    --cor-texto-suave: light-dark(#5b5d66, #a4a6ad);
-    --cor-destaque: light-dark(#0f6b5c, #5fd0b5);
-    --cor-borda: light-dark(#e3e0d8, #2c3038);
-    --cor-etiqueta-fundo: light-dark(#f0ede6, #252930);
-    --cor-ia-fundo: light-dark(#dff3ee, #173a33);
-    --cor-ia-texto: light-dark(#0b5a4d, #7fe0c8);
+    /*
+     * Cores: tiradas do retrato em pixel art (índigo do fundo, néon ciano, verde e magenta).
+     * O primeiro valor é o tema claro, o segundo o escuro.
+     */
+    --cor-fundo: light-dark(#f5f4fb, #0f133f);
+    --cor-superficie: light-dark(#ffffff, #161d4d);
+    --cor-texto: light-dark(#1d1a3a, #eef1fb);
+    --cor-texto-suave: light-dark(#4e4c6b, #aeb8d0);
+    --cor-destaque: light-dark(#00707a, #11dcea);
+    --cor-clinica: light-dark(#0b6b4f, #55eaae);
+    --cor-borda: light-dark(#d9d7ea, #273f7a);
+    --cor-etiqueta-fundo: light-dark(#e9e8f5, #1f2a5e);
+    --cor-ia-fundo: light-dark(#f3e3f3, #3a1f4d);
+    --cor-ia-texto: light-dark(#7a2f78, #e7a6e5);
     --cor-botao-fundo: var(--cor-destaque);
     --cor-botao-texto: var(--cor-fundo);
 
     /* Tipografia: famílias do sistema e escala fluida, que acompanha a largura da tela. */
     --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --fonte-titulo: var(--fonte-texto);
+    --fonte-codigo: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --tipo-face: clamp(1.75rem, 0.6rem + 2.6vw, 3.25rem);
     --tipo-pequeno: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
     --tipo-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
     --tipo-subtitulo: clamp(1.15rem, 1rem + 0.75vw, 1.5rem);
     --tipo-h2: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
     --tipo-h1: clamp(2.75rem, 1.6rem + 5.5vw, 6rem);
     --tipo-numero: clamp(2rem, 1.5rem + 2.5vw, 3.25rem);
-    --tipo-chamada: clamp(1.2rem, 1rem + 1vw, 1.75rem);
-    --espacamento-sobretitulo: 0.08em;
 
     /* Espaços: uma escala só, também fluida. */
     --espaco-1: clamp(0.25rem, 0.2rem + 0.25vw, 0.375rem);
@@ -43,7 +47,8 @@
     /* Medidas. */
     --largura-conteudo: 72rem;
     --largura-texto: 65ch;
-    --largura-chamada: 34ch;
+    --largura-face: 26ch;
+    --tamanho-retrato: clamp(14rem, 8rem + 16vw, 24rem);
     --cartao-min: 18rem;
     --cartao-partes: 5;
     --raio: 0.75rem;
@@ -116,19 +121,57 @@
     padding-block-end: var(--espaco-5);
   }
 
-  /* Topo: texto à esquerda, ocupando boa parte da primeira tela, com folga para respirar. */
+  /* Topo: o nome em cima, as duas faces ao redor do retrato, e as ações e números embaixo. */
   .apresentacao {
     display: grid;
+    justify-items: center;
     align-content: center;
-    justify-items: start;
-    gap: var(--espaco-3);
-    min-block-size: 70svh;
+    gap: var(--espaco-4);
+    min-block-size: 80svh;
     padding-block: var(--espaco-5);
+    text-align: center;
+  }
+
+  /* Em tela larga, três colunas (clínica, retrato, engenharia); em tela estreita, empilham. */
+  .faces {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--espaco-4);
+    inline-size: 100%;
+  }
+
+  .face-clinica {
+    text-align: end;
+    justify-self: end;
+  }
+
+  .face-engenharia {
+    text-align: start;
+    justify-self: start;
+  }
+
+  @media (width < 64rem) {
+    .faces {
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
+
+    .face-retrato {
+      order: -1;
+    }
+
+    .face-clinica,
+    .face-engenharia {
+      text-align: center;
+      justify-self: center;
+    }
   }
 
   .acoes {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: var(--espaco-2);
   }
 
@@ -138,6 +181,7 @@
     grid-auto-flow: column;
     grid-template-rows: auto auto;
     column-gap: var(--espaco-5);
+    justify-items: center;
     padding-block-start: var(--espaco-3);
     border-block-start: var(--borda);
   }
@@ -195,18 +239,37 @@
     line-height: 1;
   }
 
-  .sobretitulo {
-    font-size: var(--tipo-pequeno);
-    font-weight: 600;
-    letter-spacing: var(--espacamento-sobretitulo);
-    text-transform: uppercase;
+  .face {
+    display: grid;
+    gap: var(--espaco-2);
+    max-inline-size: var(--largura-face);
+  }
+
+  .face-nome {
+    font-size: var(--tipo-face);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .face-clinica .face-nome {
+    color: var(--cor-clinica);
+  }
+
+  .face-engenharia .face-nome {
+    font-family: var(--fonte-codigo);
+    font-weight: 700;
     color: var(--cor-destaque);
   }
 
-  .chamada {
-    max-inline-size: var(--largura-chamada);
-    font-size: var(--tipo-chamada);
+  .face-texto {
     color: var(--cor-texto-suave);
+  }
+
+  /* Retrato com fundo transparente: assenta direto sobre a página, nos dois temas. */
+  .face-retrato img {
+    inline-size: var(--tamanho-retrato);
+    aspect-ratio: 1;
   }
 
   .botao {
