@@ -93,16 +93,13 @@
           </li>
         </ul>
         <p class="numeros">
-          <data data-conta="em-producao" value="7">7</data> sistemas em produção,
-          <data data-conta="ia-em-producao" value="4">4</data> com IA embarcada
+          <data data-conta="em-producao" value="7">7</data> sistemas no ar com vitrine ou acesso
+          público, <data data-conta="ia-em-producao" value="4">4</data> com IA embarcada
         </p>
         <ul class="acoes" role="list">
           <li>
-            <a
-              class="botao botao-principal"
-              href="https://www.linkedin.com/in/iago-bernardes-alves-leal-barbosa-2765011a1"
-              rel="me"
-              >Falar comigo no LinkedIn</a
+            <a class="botao botao-principal" href="mailto:iagolealdev@gmail.com?subject=Projeto"
+              >Escrever um e-mail</a
             >
           </li>
           <li><a class="botao" href="#projetos">Ver os projetos</a></li>
@@ -112,9 +109,10 @@
       <section id="projetos" aria-labelledby="titulo-projetos">
         <h2 id="titulo-projetos">Em produção</h2>
         <p class="introducao">
-          Sistemas no ar, usados no consultório, em empresas e por leitores. Em verde, os da saúde.
-          O código é privado, salvo quando indicado; a <strong>vitrine</strong> mostra o sistema por
-          fora (apresentação, telas e arquitetura), sem o código nem dado de ninguém.
+          Sistemas no ar, usados no consultório, em empresas e por leitores. Os da saúde vêm em
+          verde, com a marca «Saúde»; «IA embarcada» quer dizer que a IA trabalha dentro do sistema,
+          no dia a dia. O código é privado, salvo quando indicado; a <strong>vitrine</strong> mostra
+          o sistema por fora (apresentação, telas e arquitetura), sem o código nem dado de ninguém.
         </p>
 
         <ul class="grade-projetos grade-destaques" role="list">
@@ -125,14 +123,16 @@
                 Portal Medicina Leal
               </h3>
               <p class="resumo">
-                Relatórios médicos técnicos e pareceres periciais para empresas. A IA lê os
-                documentos do caso e redige o relatório, que passa por uma conferência de regras
-                antes da entrega. No ar desde abril de 2026.
+                Relatórios médicos e pareceres periciais para empresas. A IA lê os documentos e
+                redige; regras conferem tudo antes da entrega. No ar desde abril de 2026.
               </p>
               <ul class="etiquetas" role="list" aria-label="Características">
+                <li class="etiqueta etiqueta-saude">Saúde</li>
                 <li class="etiqueta etiqueta-ia">IA embarcada</li>
               </ul>
-              <p class="pilha">Python, Flask, Next.js, API da Anthropic, OCR</p>
+              <p class="pilha">
+                Tecnologias: Python, Flask, Next.js, API da Anthropic, leitura de PDF (OCR)
+              </p>
               <p class="ligacao">
                 <a href="https://github.com/iago-leal/portal-medicina-leal-vitrine"
                   >Vitrine do Portal no GitHub</a
@@ -154,7 +154,7 @@
               <ul class="etiquetas" role="list" aria-label="Características">
                 <li class="etiqueta etiqueta-ia">IA embarcada</li>
               </ul>
-              <p class="pilha">Claude, ElevenLabs, Astro, agentes de IA</p>
+              <p class="pilha">Tecnologias: Claude, ElevenLabs, Astro, agentes de IA</p>
               <p class="ligacao">
                 <a href="https://www.youtube.com/@carcara.editorial">Canal do Carcará no YouTube</a>
               </p>
@@ -171,9 +171,10 @@
                 roda no navegador, e nenhum dado clínico sai do aparelho.
               </p>
               <ul class="etiquetas" role="list" aria-label="Características">
+                <li class="etiqueta etiqueta-saude">Saúde</li>
                 <li class="etiqueta">Código aberto</li>
               </ul>
-              <p class="pilha">Next.js, TypeScript</p>
+              <p class="pilha">Tecnologias: Next.js, TypeScript</p>
               <p class="ligacao">
                 <a href="https://aps-inteligente.vercel.app">Abrir o APS Inteligente</a>
               </p>
@@ -181,7 +182,7 @@
           </li>
         </ul>
 
-        <ul class="grade-projetos" role="list">
+        <ul class="grade-projetos grade-dupla" role="list">
           <li>
             <article class="cartao">
               <h3>
@@ -195,7 +196,7 @@
               <ul class="etiquetas" role="list" aria-label="Características">
                 <li class="etiqueta etiqueta-ia">IA embarcada</li>
               </ul>
-              <p class="pilha">Next.js, TypeScript, PostgreSQL, Claude Agent SDK</p>
+              <p class="pilha">Tecnologias: Next.js, TypeScript, PostgreSQL, Claude Agent SDK</p>
               <p class="ligacao">
                 <a href="https://github.com/iago-leal/nosso-bolso-vitrine"
                   >Vitrine do Nosso Bolso no GitHub</a
@@ -216,7 +217,7 @@
               <ul class="etiquetas" role="list" aria-label="Características">
                 <li class="etiqueta etiqueta-ia">IA embarcada</li>
               </ul>
-              <p class="pilha">ElevenLabs, geração de imagens, agentes de IA</p>
+              <p class="pilha">Tecnologias: ElevenLabs, geração de imagens, agentes de IA</p>
               <p class="ligacao">
                 <a href="https://www.youtube.com/@ouvidor">Canal do Ouvidor no YouTube</a>
               </p>
@@ -232,8 +233,10 @@
                 Organiza o estudo para as provas de residência médica por revisão espaçada e avisa o
                 que está atrasado.
               </p>
-              <ul class="etiquetas" role="list" aria-label="Características"></ul>
-              <p class="pilha">Rust, PostgreSQL</p>
+              <ul class="etiquetas" role="list" aria-label="Características">
+                <li class="etiqueta etiqueta-saude">Saúde</li>
+              </ul>
+              <p class="pilha">Tecnologias: Rust, PostgreSQL</p>
               <p class="ligacao">
                 <a href="https://github.com/iago-leal/planejador-residencia-vitrine"
                   >Vitrine do Planejador no GitHub</a
@@ -252,7 +255,7 @@
                 noites com os dados da operação.
               </p>
               <ul class="etiquetas" role="list" aria-label="Características"></ul>
-              <p class="pilha">Next.js, TypeScript, PostgreSQL</p>
+              <p class="pilha">Tecnologias: Next.js, TypeScript, PostgreSQL</p>
               <p class="ligacao">
                 <a href="https://github.com/iago-leal/painel-mineradora-vitrine"
                   >Vitrine do painel no GitHub</a
@@ -269,7 +272,7 @@
           <summary>
             Mais quatro: dois em produção sem vitrine pública, um em desenvolvimento e um protótipo
           </summary>
-          <ul class="grade-projetos" role="list">
+          <ul class="grade-projetos grade-dupla" role="list">
             <li>
               <article class="cartao clinica">
                 <h3>
@@ -282,11 +285,15 @@
                 </p>
                 <ul class="etiquetas" role="list" aria-label="Características">
                   <li class="etiqueta">Em produção</li>
+                  <li class="etiqueta etiqueta-saude">Saúde</li>
                   <li class="etiqueta etiqueta-ia">IA embarcada</li>
                 </ul>
-                <p class="pilha">Python, Whisper local, Claude, API do WhatsApp</p>
+                <p class="pilha">Tecnologias: Python, Whisper local, Claude, API do WhatsApp</p>
                 <p class="ligacao">
-                  Sem vitrine pública ainda. <a href="#contato">Mostro numa conversa</a>
+                  Sem vitrine pública ainda.
+                  <a href="mailto:iagolealdev@gmail.com?subject=Sensor%20do%20WhatsApp"
+                    >Mostro numa conversa</a
+                  >
                 </p>
               </article>
             </li>
@@ -302,10 +309,12 @@
                 </p>
                 <ul class="etiquetas" role="list" aria-label="Características">
                   <li class="etiqueta">Em produção</li>
+                  <li class="etiqueta etiqueta-saude">Saúde</li>
                 </ul>
-                <p class="pilha">Rust</p>
+                <p class="pilha">Tecnologias: Rust</p>
                 <p class="ligacao">
-                  Sem vitrine pública ainda. <a href="#contato">Mostro numa conversa</a>
+                  Sem vitrine pública ainda.
+                  <a href="mailto:iagolealdev@gmail.com?subject=doctorOS">Mostro numa conversa</a>
                 </p>
               </article>
             </li>
@@ -322,9 +331,12 @@
                 <ul class="etiquetas" role="list" aria-label="Características">
                   <li class="etiqueta">Em desenvolvimento</li>
                 </ul>
-                <p class="pilha">Next.js, React, TypeScript</p>
+                <p class="pilha">Tecnologias: Next.js, React, TypeScript</p>
                 <p class="ligacao">
-                  Sem vitrine pública ainda. <a href="#contato">Mostro numa conversa</a>
+                  Sem vitrine pública ainda.
+                  <a href="mailto:iagolealdev@gmail.com?subject=ERP%20de%20barbearia"
+                    >Mostro numa conversa</a
+                  >
                 </p>
               </article>
             </li>
@@ -346,10 +358,11 @@
                 </p>
                 <ul class="etiquetas" role="list" aria-label="Características">
                   <li class="etiqueta">Protótipo</li>
+                  <li class="etiqueta etiqueta-saude">Saúde</li>
                   <li class="etiqueta">Código aberto</li>
                   <li class="etiqueta etiqueta-ia">IA embarcada</li>
                 </ul>
-                <p class="pilha">Python, Whisper, modelo de linguagem</p>
+                <p class="pilha">Tecnologias: Python, Whisper, modelo de linguagem</p>
                 <p class="ligacao">
                   <a href="https://github.com/iago-leal/preceptor-ia"
                     >Código do PreceptorIA no GitHub</a
@@ -376,7 +389,7 @@
           <dt>Medicina</dt>
           <dd>Medicina de Família e Comunidade</dd>
           <dt>Engenharia</dt>
-          <dd>Graduação em Engenharia de Software, em curso</dd>
+          <dd>Graduação em Engenharia de Software, em&nbsp;curso</dd>
           <dt>Linguagens</dt>
           <dd>Rust, Python e TypeScript</dd>
           <dt>Código aberto</dt>
@@ -390,27 +403,29 @@
           Conte em poucas linhas o problema que quer resolver, onde ele acontece (consultório,
           empresa, equipe) e o prazo que tem em mente.
         </p>
-        <p>Pelo LinkedIn ou por e-mail, como preferir.</p>
+        <p class="endereco">
+          <a href="mailto:iagolealdev@gmail.com?subject=Projeto">iagolealdev@gmail.com</a>
+        </p>
         <ul class="acoes" role="list">
           <li>
+            <a class="botao botao-principal" href="mailto:iagolealdev@gmail.com?subject=Projeto"
+              >Escrever um e-mail</a
+            >
+          </li>
+          <li>
             <a
-              class="botao botao-principal"
+              class="botao"
               href="https://www.linkedin.com/in/iago-bernardes-alves-leal-barbosa-2765011a1"
               rel="me"
               >Falar comigo no LinkedIn</a
             >
           </li>
-          <li>
-            <a class="botao" href="mailto:iagolealdev@gmail.com?subject=Projeto"
-              >Escrever um e-mail</a
-            >
-          </li>
-          <li>
-            <a class="botao" href="https://www.instagram.com/iagoleal.mfc/" rel="me"
-              >Instagram @iagoleal.mfc</a
-            >
-          </li>
         </ul>
+        <p class="outras-redes">
+          Também no
+          <a href="https://www.instagram.com/iagoleal.mfc/" rel="me">Instagram @iagoleal.mfc</a>,
+          sobre Medicina de Família.
+        </p>
       </section>
     </main>
 

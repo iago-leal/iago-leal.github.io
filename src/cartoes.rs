@@ -12,7 +12,7 @@ pub const PARTES: [(&str, &str); 5] = [
     ("p", "ligacao"),
 ];
 
-/// Pílulas aceitas, nesta ordem e todas opcionais: a situação, «Código aberto» e a IA.
+/// Pílulas aceitas, nesta ordem e todas opcionais: a situação, «Saúde», «Código aberto» e a IA.
 /// Só vira pílula o que distingue um cartão: «Código privado» é a regra e se diz uma vez, na
 /// introdução. Em `#projetos` a seção já diz «Em produção», e ali não há pílula de situação;
 /// fora dela, a situação é obrigatória.
@@ -22,6 +22,7 @@ const SITUACOES: [&str; 4] = [
     "Em desenvolvimento",
     "Protótipo",
 ];
+const SAUDE: &str = "Saúde";
 const ABERTO: &str = "Código aberto";
 const IA: &str = "IA embarcada";
 
@@ -120,6 +121,9 @@ fn conferir_pilulas(cartao: ElementRef<'_>, titulo: &str, falhas: &mut Vec<Strin
     if tem_situacao {
         resto = &resto[1..];
     }
+    if resto.first().is_some_and(|p| p == SAUDE) {
+        resto = &resto[1..];
+    }
     if resto.first().is_some_and(|p| p == ABERTO) {
         resto = &resto[1..];
     }
@@ -129,7 +133,7 @@ fn conferir_pilulas(cartao: ElementRef<'_>, titulo: &str, falhas: &mut Vec<Strin
     let valido = resto.is_empty() && tem_situacao != em_producao;
     if !valido {
         falhas.push(format!(
-            "cartão «{titulo}»: pílulas devem ser situação (só fora de «Em produção»), «{ABERTO}» e «{IA}», nessa ordem; achadas {pilulas:?}"
+            "cartão «{titulo}»: pílulas devem ser situação (só fora de «Em produção»), «{SAUDE}», «{ABERTO}» e «{IA}», nessa ordem; achadas {pilulas:?}"
         ));
     }
 }
@@ -206,6 +210,14 @@ mod testes {
         assert!(conferir(&em("outros", &com)).is_empty());
         assert!(!conferir(&em("projetos", &com)).is_empty());
         assert!(!conferir(&em("outros", &cartao(""))).is_empty());
+    }
+
+    #[test]
+    fn saude_vem_antes_do_codigo() {
+        let certo = cartao("<li>Saúde</li><li>Código aberto</li><li>IA embarcada</li>");
+        assert!(conferir(&em("projetos", &certo)).is_empty());
+        let errado = cartao("<li>Código aberto</li><li>Saúde</li>");
+        assert!(!conferir(&em("projetos", &errado)).is_empty());
     }
 
     #[test]

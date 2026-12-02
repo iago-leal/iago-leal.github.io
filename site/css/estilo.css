@@ -52,6 +52,8 @@
     --cor-ia-fundo: light-dark(#f3e3f3, #3a1f4d);
     --cor-ia-texto: light-dark(#7a2f78, #e7a6e5);
     --cor-botao-fundo: var(--cor-destaque);
+    --cor-botao-fundo-realce: light-dark(#00565e, #7fecf4);
+    --cor-saude-fundo: light-dark(#dcf3e9, #123d33);
     --cor-botao-texto: light-dark(#ffffff, #0f133f);
     --cor-selecao: light-dark(#bdeef2, #1d6f8f);
     --sombra-cartao: 0 0.5rem 1.5rem -0.75rem light-dark(#1d1a3a33, #00000080);
@@ -182,7 +184,7 @@
   main {
     display: grid;
     align-content: start;
-    gap: var(--espaco-6);
+    gap: var(--espaco-5);
     padding-block-end: var(--espaco-5);
   }
 
@@ -265,6 +267,13 @@
   .grade-destaques {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--destaque-min)), 1fr));
     margin-block-end: var(--espaco-4);
+  }
+
+  /* Grupos de quatro: duas colunas em tela larga, para nenhum cartão ficar sozinho na linha. */
+  @media (width >= 48rem) {
+    .grade-dupla {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   .grade-projetos > li {
@@ -364,6 +373,7 @@
   }
 
   .cabecalho nav a {
+    padding-inline: var(--espaco-1);
     text-decoration: none;
   }
 
@@ -469,6 +479,12 @@
     border-color: var(--cor-botao-fundo);
   }
 
+  .botao-principal:hover,
+  .botao-principal:active {
+    background: var(--cor-botao-fundo-realce);
+    border-color: var(--cor-botao-fundo-realce);
+  }
+
   .numeros {
     font-size: var(--tipo-numeros);
     color: var(--cor-texto-suave);
@@ -558,6 +574,12 @@
     border-radius: var(--raio-etiqueta);
   }
 
+  .etiqueta-saude {
+    font-weight: 600;
+    color: var(--cor-clinica);
+    background: var(--cor-saude-fundo);
+  }
+
   .etiqueta-ia {
     font-weight: 600;
     color: var(--cor-ia-texto);
@@ -601,6 +623,26 @@
 
   .fatos dd + dt {
     margin-block-start: var(--espaco-2);
+  }
+
+  .endereco {
+    font-family: var(--fonte-titulo);
+    font-size: var(--tipo-h3-destaque);
+    font-weight: 700;
+    user-select: all;
+  }
+
+  .endereco a,
+  .outras-redes a,
+  .fatos a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--alvo-toque);
+  }
+
+  .outras-redes {
+    font-size: var(--tipo-pequeno);
+    color: var(--cor-texto-suave);
   }
 
   .contato-chamada {
