@@ -1,0 +1,36 @@
+# Política de dependências do portfólio, verificada com `cargo deny check`.
+
+[graph]
+# A página roda só no navegador, compilada para WebAssembly.
+targets = ["wasm32-unknown-unknown"]
+
+[advisories]
+# Falha em qualquer dependência com alerta de segurança conhecido.
+ignore = []
+
+[licenses]
+# Só licenças permissivas.
+allow = [
+  "MIT",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "BSL-1.0",
+  "ISC",
+  "OFL-1.1",
+  "Unicode-3.0",
+  "Zlib",
+]
+confidence-threshold = 0.9
+unused-allowed-license = "allow"
+# CC0-1.0 (domínio público) só no leitor de números do naga, trazido pelo wgpu do Iced.
+exceptions = [{ allow = ["CC0-1.0"], crate = "hexf-parse" }]
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
