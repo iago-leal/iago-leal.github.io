@@ -50,6 +50,13 @@
     --largura-face: 26ch;
     /* Esmaece o retrato embaixo e nas laterais, para os ombros não terminarem em linha reta. */
     --mascara-retrato: radial-gradient(ellipse 50% 62% at 50% 38%, #000 70%, transparent 100%);
+    /* Véu com as cores da página sobre o retrato, para a foto entrar no clima da pixel art. */
+    --filtro-retrato: saturate(0.85) contrast(1.05);
+    --veu-retrato: linear-gradient(
+      to bottom,
+      light-dark(#00707a55, #11dcea40),
+      light-dark(#7a2f7840, #af5cad55)
+    );
     --tamanho-retrato: clamp(14rem, 8rem + 16vw, 24rem);
     --cartao-min: 18rem;
     --cartao-partes: 5;
@@ -269,10 +276,29 @@
   }
 
   /* Retrato com fundo transparente: assenta direto sobre a página, nos dois temas. */
+  .face-retrato {
+    position: relative;
+    isolation: isolate;
+  }
+
   .face-retrato img {
     inline-size: var(--tamanho-retrato);
     aspect-ratio: 1;
     mask-image: var(--mascara-retrato);
+    filter: var(--filtro-retrato);
+  }
+
+  /* O véu usa a mesma máscara do retrato e só tinge onde há pessoa, por mistura de cor. */
+  .face-retrato::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--veu-retrato);
+    mix-blend-mode: soft-light;
+    mask-image: var(--mascara-retrato), url("../img/retrato.webp");
+    mask-size: 100%;
+    mask-composite: intersect;
+    pointer-events: none;
   }
 
   .botao {
